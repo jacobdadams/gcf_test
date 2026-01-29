@@ -2,7 +2,7 @@
 # -*- encoding: utf-8 -*-
 """
 setup.py
-A module that installs projectname as a module
+A module that installs gcf as a module
 """
 from glob import glob
 from os.path import basename, splitext
@@ -10,16 +10,17 @@ from os.path import basename, splitext
 from setuptools import find_packages, setup
 
 setup(
-    name='projectname',
+    name='gcf',
     version='1.0.0',
     license='MIT',
-    description='Project description.',
+    description='Cloud Function test',
     author='UGRC',
     author_email='ugrc@utah.gov',
-    url='https://github.com/agrc/python',
-    packages=find_packages('src'),
-    package_dir={'': 'src'},
-    py_modules=[splitext(basename(path))[0] for path in glob('src/*.py')],
+    url='https://github.com/jacobdadams/gcf_test',
+    # packages=find_packages('gcf'),
+    packages=['gcf'],
+    # package_dir={'': 'gcf'},
+    py_modules=[splitext(basename(path))[0] for path in glob('gcf/*.py')],
     include_package_data=True,
     zip_safe=True,
     classifiers=[
@@ -29,12 +30,10 @@ setup(
         'Topic :: Utilities',
     ],
     project_urls={
-        'Issue Tracker': 'https://github.com/agrc/python/issues',
+        'Issue Tracker': 'https://github.com/jacobdadams/gcf_test/issues',
     },
     keywords=['gis'],
-    install_requires=[
-        # 'package==1.0.*'
-    ],
+    install_requires=['arcgis==1.9.*'],
     extras_require={
         'tests': [
             'pylint-quotes~=0.2',
@@ -52,6 +51,6 @@ setup(
         'pytest-runner',
     ],
     entry_points={'console_scripts': [
-        'projectname = projectname.main:main',
+        'gcf_test = gcf.main:hello',
     ]},
 )
